@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 
-// Simple hero section that introduces you and shows your photo
+// Intro section with a simple headline and profile image
 function Hero() {
+  const [photoSrc, setPhotoSrc] = useState('../public/profile.jpeg')
+
   return (
     <section id="hero" className="bg-slate-950">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 px-4 pt-24 pb-16 sm:px-6 lg:px-8 md:flex-row md:items-center">
@@ -15,7 +18,7 @@ function Hero() {
             <span className="mr-2 h-1.5 w-1.5 rounded-full bg-sky-400" />
             Open to internships and remote roles
           </p>
-          <h1 className="mt-5 text-xl sm:text-5xl lg:text-3xl font-semibold tracking-tight text-slate-50">
+          <h1 className="mt-5 text-2xl sm:text-5xl lg:text-4xl font-semibold tracking-tight text-slate-50">
             Full Stack Developer (Backend-Oriented)
             <span className="block text-base font-normal text-slate-300 mt-3">
               Building scalable APIs & production-ready systems.
@@ -29,7 +32,7 @@ function Hero() {
               See my work
             </a>
             <a
-              href="../public/Resume.pdf"
+              href="/Resume.pdf"
               className="inline-flex items-center rounded-full border border-slate-700 bg-slate-900 px-5 py-2 text-xs font-medium text-slate-200 hover:border-sky-400 hover:text-sky-200 transition"
             >
               Download Resume
@@ -45,11 +48,11 @@ function Hero() {
         >
           <div className="mx-auto flex flex-col items-center gap-4">
             <div className="h-40 w-40 sm:h-48 sm:w-48 rounded-full border border-slate-700 bg-slate-900/80 flex items-center justify-center overflow-hidden">
-              {/* Put your profile picture at public/profile.jpg or change this src */}
               <img
-                src="public/profile_pic.jpeg"
+                src={photoSrc}
                 alt="Your profile"
                 className="h-full w-full object-cover"
+                onError={() => setPhotoSrc('/profile.svg')}
               />
             </div>
             <p className="text-xs text-slate-400 text-center">
@@ -63,5 +66,6 @@ function Hero() {
   )
 }
 
-export default Hero // Shown at the top of the Home page with your intro and photo
+// Fix: use "/profile.jpg" and "/Resume.pdf" (no "public/...") because Vite serves public files from the site root
+export default Hero // Used by Home.jsx as the top section users see first
 

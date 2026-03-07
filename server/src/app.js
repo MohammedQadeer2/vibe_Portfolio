@@ -2,6 +2,7 @@ const express = require('express')
 const cors = require('cors')
 const morgan = require('morgan')
 const dotenv = require('dotenv')
+const path = require('path')
 const projectRoutes = require('./routes/projectRoutes')
 const skillRoutes = require('./routes/skillRoutes')
 const contactRoutes = require('./routes/contactRoutes')
@@ -9,16 +10,15 @@ const { notFound, errorHandler } = require('./middleware/errorHandler')
 
 dotenv.config()
 
-// Creates and configures the core Express application instance
+// Builds the Express app (middleware, API routes, and production static frontend)
 function createApp() {
   const app = express()
 
-  // We accept one or more origins from .env so local dev and production both work
   const clientOrigins = (process.env.CLIENT_ORIGIN || '').split(',').map((o) => o.trim()).filter(Boolean)
 
   app.use(
     cors({
-      // Bug was here before: only one origin string was allowed so localhost could not call the API
+      // Fix: allow a comma-separated list of origins (Render + localhost), otherwise calls will fail in the browser
       origin: clientOrigins.length > 0 ? clientOrigins : '*',
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     }),
@@ -30,9 +30,19 @@ function createApp() {
     res.json({ status: 'ok' })
   })
 
-  app.use('/api/projects', projectRoutes) // Entry point for project-related operations
-  app.use('/api/skills', skillRoutes) // Supplies skills data for the frontend skills section
-  app.use('/api/contact', contactRoutes) // Accepts contact messages from the React contact form
+  app.use('/api/projects', projectRoutes)
+  app.use('/api/skills', skillRoutes)
+  app.use('/api/contact', contactRoutes)
+
+  // Fix: serve the React build and allow /admin (and any route) to work after deployment
+  if (process.env.NODE_ENV === 'production') {
+    const distPath = path.resolve(__dirname, '../../client/dist')
+    app.use(express.static(distPath))
+    app.get('*', (req, res) => {
+      if (req.path.startsWith('/api')) return res.status(404).json({ message: 'Route not found' })
+      res.sendFile(path.join(distPath, 'index.html'))
+    })
+  }
 
   app.use(notFound)
   app.use(errorHandler)
@@ -40,5 +50,5 @@ function createApp() {
   return app
 }
 
-module.exports = { createApp } // Used by server.js to wire HTTP server and database together
+module.exports = { createApp }
 

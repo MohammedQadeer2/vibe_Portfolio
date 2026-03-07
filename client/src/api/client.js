@@ -1,28 +1,29 @@
 import axios from 'axios'
 
-// Shared Axios instance that talks to the Express API
+// Simple API helper used by the portfolio and admin pages
 export const apiClient = axios.create({
-  // Problem earlier: this default URL still pointed to the old deployed backend so local data was never used
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
+  // Fix: in production use env (or /api when served by Express); in dev default to localhost
+  baseURL:
+    import.meta.env.VITE_API_BASE_URL ||
+    (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api'),
   timeout: 10000,
 })
 
 export async function fetchProjects() {
   const { data } = await apiClient.get('/projects')
-  return data.projects // Used by the Projects section to render project cards
+  return data.projects
 }
 
 export async function fetchSkills() {
   const { data } = await apiClient.get('/skills')
-  return data.skills // Drives the dynamic skills grid content
+  return data.skills
 }
 
 export async function submitContact(payload) {
   const { data } = await apiClient.post('/contact', payload)
-  return data.contact // Returned to confirm successful form submission
+  return data.contact
 }
 
-// Creates a new project from the admin screen using the secret key
 export async function createProject(payload, adminKey) {
   const { data } = await apiClient.post('/projects', payload, {
     headers: { 'x-admin-key': adminKey },
@@ -30,7 +31,7 @@ export async function createProject(payload, adminKey) {
   return data.project
 }
 
-// Creates a new skill from the admin screen using the same secret key
+// The admin key is sent in a header so only you can add data
 export async function createSkill(payload, adminKey) {
   const { data } = await apiClient.post('/skills', payload, {
     headers: { 'x-admin-key': adminKey },

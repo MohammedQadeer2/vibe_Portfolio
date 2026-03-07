@@ -8,4 +8,9 @@ export default defineConfig({
     react(), // Enables React fast refresh and JSX support
     tailwindcss(), // Injects Tailwind CSS v4 into the Vite build pipeline
   ],
+  server: {
+    proxy: {
+      '/api': 'http://localhost:5000',
+    },
+  },
 })
