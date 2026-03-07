@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 
 // Intro section with a simple headline and profile image
 function Hero() {
-  const [photoSrc, setPhotoSrc] = useState('../public/profile.jpeg')
+  const [photoSrc, setPhotoSrc] = useState('/profile.jpeg')
 
   return (
     <section id="hero" className="bg-slate-950">

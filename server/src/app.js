@@ -38,7 +38,7 @@ function createApp() {
   if (process.env.NODE_ENV === 'production') {
     const distPath = path.resolve(__dirname, '../../client/dist')
     app.use(express.static(distPath))
-    app.get('*', (req, res) => {
+    app.get(/.*/, (req, res) => {
       if (req.path.startsWith('/api')) return res.status(404).json({ message: 'Route not found' })
       res.sendFile(path.join(distPath, 'index.html'))
     })
