@@ -3,9 +3,7 @@ import axios from 'axios'
 // Simple API helper used by the portfolio and admin pages
 export const apiClient = axios.create({
   // Fix: in production use env (or /api when served by Express); in dev default to localhost
-  baseURL:
-    import.meta.env.VITE_API_BASE_URL ||
-    (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api'),
+  baseURL: "https://vibe-portfolio-backend.onrender.com/api",
   timeout: 10000,
 })
 

@@ -71,25 +71,25 @@ function Admin() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-brand-pale text-black">
       <div className="mx-auto max-w-4xl px-4 py-10 space-y-8">
         <header className="space-y-2">
-          <h1 className="text-2xl font-semibold">Admin panel</h1>
-          <p className="text-sm text-slate-300">
-            This page is only for you. Enter the same admin key that you put in the server <code>.env</code> file.
+          <h1 className="text-2xl font-semibold text-black">Admin panel</h1>
+          <p className="text-sm text-black/70">
+            This page is only for you. Enter the same admin key that you put in the server <code className="rounded bg-brand-light/50 px-1 text-black">.env</code> file.
           </p>
           <input
             type="password"
             placeholder="Admin key"
             value={adminKey}
             onChange={(event) => setAdminKey(event.target.value)}
-            className="mt-3 w-full max-w-sm rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
+            className="mt-3 w-full max-w-sm rounded-lg border border-brand-light bg-white px-3 py-2 text-sm text-black shadow-sm focus:border-brand outline-none"
           />
         </header>
 
         <main className="grid gap-8 md:grid-cols-2">
-          <section className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-            <h2 className="text-sm font-semibold">Add project</h2>
+          <section className="space-y-3 rounded-2xl border border-brand-light bg-white p-4 shadow-sm">
+            <h2 className="text-sm font-semibold text-brand-dark">Add project</h2>
             <form onSubmit={handleProjectSubmit} className="space-y-3 text-xs">
               <input
                 required
@@ -98,7 +98,7 @@ function Admin() {
                 onChange={(event) =>
                   setProjectForm((prev) => ({ ...prev, title: event.target.value }))
                 }
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2"
+                className="w-full rounded-lg border border-brand-light bg-brand-pale px-2 py-2 text-black shadow-sm focus:border-brand outline-none"
               />
               <textarea
                 required
@@ -108,7 +108,7 @@ function Admin() {
                 onChange={(event) =>
                   setProjectForm((prev) => ({ ...prev, description: event.target.value }))
                 }
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2"
+                className="w-full rounded-lg border border-brand-light bg-brand-pale px-2 py-2 text-black shadow-sm focus:border-brand outline-none"
               />
               <input
                 placeholder="Tech stack (comma separated, e.g. React, Node, MongoDB)"
@@ -116,7 +116,7 @@ function Admin() {
                 onChange={(event) =>
                   setProjectForm((prev) => ({ ...prev, techStack: event.target.value }))
                 }
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2"
+                className="w-full rounded-lg border border-brand-light bg-brand-pale px-2 py-2 text-black shadow-sm focus:border-brand outline-none"
               />
               <input
                 placeholder="Live URL"
@@ -124,7 +124,7 @@ function Admin() {
                 onChange={(event) =>
                   setProjectForm((prev) => ({ ...prev, liveUrl: event.target.value }))
                 }
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2"
+                className="w-full rounded-lg border border-brand-light bg-brand-pale px-2 py-2 text-black shadow-sm focus:border-brand outline-none"
               />
               <input
                 placeholder="Repository URL"
@@ -132,7 +132,7 @@ function Admin() {
                 onChange={(event) =>
                   setProjectForm((prev) => ({ ...prev, repoUrl: event.target.value }))
                 }
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2"
+                className="w-full rounded-lg border border-brand-light bg-brand-pale px-2 py-2 text-black shadow-sm focus:border-brand outline-none"
               />
               <div className="flex items-center justify-between gap-2">
                 <label className="flex items-center gap-2">
@@ -154,20 +154,20 @@ function Admin() {
                   onChange={(event) =>
                     setProjectForm((prev) => ({ ...prev, order: Number(event.target.value) }))
                   }
-                  className="w-20 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1"
+                  className="w-20 rounded-lg border border-brand-light bg-brand-pale px-2 py-1 text-black shadow-sm focus:border-brand outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="mt-1 inline-flex items-center rounded-full bg-sky-500 px-4 py-1.5 text-xs font-semibold text-slate-950"
+                className="mt-1 inline-flex items-center rounded-full bg-brand px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-dark"
               >
                 Save project
               </button>
             </form>
           </section>
 
-          <section className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-            <h2 className="text-sm font-semibold">Add skill</h2>
+          <section className="space-y-3 rounded-2xl border border-brand-light bg-white p-4 shadow-sm">
+            <h2 className="text-sm font-semibold text-brand-dark">Add skill</h2>
             <form onSubmit={handleSkillSubmit} className="space-y-3 text-xs">
               <input
                 required
@@ -176,7 +176,7 @@ function Admin() {
                 onChange={(event) =>
                   setSkillForm((prev) => ({ ...prev, name: event.target.value }))
                 }
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2"
+                className="w-full rounded-lg border border-brand-light bg-brand-pale px-2 py-2 text-black shadow-sm focus:border-brand outline-none"
               />
               <input
                 placeholder="Level (e.g. Advanced, Intermediate)"
@@ -184,7 +184,7 @@ function Admin() {
                 onChange={(event) =>
                   setSkillForm((prev) => ({ ...prev, level: event.target.value }))
                 }
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2"
+                className="w-full rounded-lg border border-brand-light bg-brand-pale px-2 py-2 text-black shadow-sm focus:border-brand outline-none"
               />
               <input
                 placeholder="Category (e.g. Frontend, Backend, Tools)"
@@ -192,7 +192,7 @@ function Admin() {
                 onChange={(event) =>
                   setSkillForm((prev) => ({ ...prev, category: event.target.value }))
                 }
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2"
+                className="w-full rounded-lg border border-brand-light bg-brand-pale px-2 py-2 text-black shadow-sm focus:border-brand outline-none"
               />
               <input
                 type="number"
@@ -202,11 +202,11 @@ function Admin() {
                 onChange={(event) =>
                   setSkillForm((prev) => ({ ...prev, order: event.target.value }))
                 }
-                className="w-24 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1"
+                className="w-24 rounded-lg border border-brand-light bg-brand-pale px-2 py-1 text-black shadow-sm focus:border-brand outline-none"
               />
               <button
                 type="submit"
-                className="mt-1 inline-flex items-center rounded-full bg-sky-500 px-4 py-1.5 text-xs font-semibold text-slate-950"
+                className="mt-1 inline-flex items-center rounded-full bg-brand px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-dark"
               >
                 Save skill
               </button>
@@ -214,7 +214,7 @@ function Admin() {
           </section>
         </main>
 
-        {message && <p className="text-xs text-slate-200">{message}</p>}
+        {message && <p className="text-xs text-brand-dark">{message}</p>}
       </div>
     </div>
   )

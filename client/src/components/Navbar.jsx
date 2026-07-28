@@ -1,7 +1,6 @@
 import { useCallback } from 'react'
 import { motion } from 'framer-motion'
 
-// Sticky, glassmorphism navbar with smooth scroll to page sections
 function Navbar() {
   const handleScroll = useCallback((targetId) => {
     const el = document.getElementById(targetId)
@@ -22,26 +21,25 @@ function Navbar() {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="sticky top-0 z-30 border-b border-slate-800/70 bg-slate-950/80 backdrop-blur-2xl"
+      className="sticky top-0 z-30 border-b border-black/10 bg-brand-dark backdrop-blur-md"
     >
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8 py-4">
         <button
           type="button"
           onClick={() => handleScroll('hero')}
-          className="text-sm font-semibold tracking-[0.25em] uppercase text-slate-100"
+          className="text-sm font-semibold tracking-[0.25em] uppercase text-white"
         >
-          <span className="text-sky-400">Mohammed Qadeer</span>
+          Mohammed Qadeer
         </button>
-        <ul className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <ul className="hidden md:flex items-center gap-6 text-xs font-medium text-brand-light">
           {links.map((link) => (
             <li key={link.id}>
               <button
                 type="button"
                 onClick={() => handleScroll(link.id)}
-                className="relative px-1 py-1 transition text-slate-300 hover:text-sky-300"
+                className="relative px-1 py-1 transition text-brand-light hover:text-white"
               >
                 <span>{link.label}</span>
-                <span className="pointer-events-none absolute inset-x-0 -bottom-1 h-px scale-x-0 bg-gradient-to-r from-sky-400/0 via-sky-400 to-sky-400/0 transition-transform duration-300 group-hover:scale-x-100" />
               </button>
             </li>
           ))}
@@ -49,7 +47,7 @@ function Navbar() {
         <button
           type="button"
           onClick={() => handleScroll('contact')}
-          className="rounded-full bg-sky-500 px-4 py-1.5 text-xs font-semibold text-slate-950 shadow-[0_0_30px_rgba(56,189,248,0.8)] hover:bg-sky-400 transition"
+          className="rounded-full bg-brand px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-brand-light hover:text-brand-dark transition"
         >
           Let&apos;s talk
         </button>
@@ -58,5 +56,4 @@ function Navbar() {
   )
 }
 
-export default Navbar // Included at the top of the Home page layout
-
+export default Navbar

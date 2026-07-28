@@ -34,13 +34,13 @@ function Contact() {
   return (
     <SectionShell id="contact" eyebrow="Contact" title="Let’s talk about your next project.">
       <div className="grid gap-8 md:grid-cols-5">
-        <div className="space-y-4 text-sm text-slate-200 md:col-span-2">
+        <div className="space-y-4 text-sm text-black/80 md:col-span-2">
           <p>
             Whether you&apos;re looking for an intern to help ship features or a collaborator for a new idea, I&apos;d
             love to hear from you. Share a bit about what you&apos;re building and I&apos;ll reply with thoughtful next
             steps.
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-black/50">
             I usually respond within 24–48 hours. Feel free to include links to designs, documents or repositories.
           </p>
         </div>
@@ -53,17 +53,17 @@ function Contact() {
           className="md:col-span-3 space-y-4"
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-xs text-slate-300">
+            <label className="text-xs text-black/70">
               Name
               <input
                 required
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                className="mt-1 w-full rounded-2xl border border-slate-700/80 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 outline-none ring-0 focus:border-sky-400/80"
+                className="mt-1 w-full rounded-2xl border border-brand-light bg-brand-pale px-3 py-2 text-sm text-black outline-none ring-0 focus:border-brand"
               />
             </label>
-            <label className="text-xs text-slate-300">
+            <label className="text-xs text-black/70">
               Email
               <input
                 required
@@ -71,11 +71,11 @@ function Contact() {
                 name="email"
                 value={form.email}
                 onChange={handleChange}
-                className="mt-1 w-full rounded-2xl border border-slate-700/80 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 outline-none ring-0 focus:border-sky-400/80"
+                className="mt-1 w-full rounded-2xl border border-brand-light bg-brand-pale px-3 py-2 text-sm text-black outline-none ring-0 focus:border-brand"
               />
             </label>
           </div>
-          <label className="text-xs text-slate-300">
+          <label className="text-xs text-black/70">
             Message
             <textarea
               required
@@ -83,21 +83,21 @@ function Contact() {
               rows={4}
               value={form.message}
               onChange={handleChange}
-              className="mt-1 w-full rounded-2xl border border-slate-700/80 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 outline-none ring-0 focus:border-sky-400/80"
+              className="mt-1 w-full rounded-2xl border border-brand-light bg-brand-pale px-3 py-2 text-sm text-black outline-none ring-0 focus:border-brand"
             />
           </label>
           <div className="flex items-center justify-between gap-4">
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center rounded-full bg-sky-500 px-6 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_30px_rgba(56,189,248,0.9)] transition hover:bg-sky-400 disabled:opacity-60"
+              className="inline-flex items-center rounded-full bg-brand px-6 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-60"
             >
               {submitting ? 'Sending…' : 'Send message'}
             </button>
             {status.message && (
               <p
                 className={`text-xs ${
-                  status.type === 'success' ? 'text-emerald-300' : 'text-rose-300'
+                  status.type === 'success' ? 'text-brand-dark' : 'text-red-600'
                 }`}
               >
                 {status.message}

@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
-/* App-wide layout primitives for dark, minimal portfolio */
+@theme {
+  --color-brand-dark: #293681;
+  --color-brand: #4274d9;
+  --color-brand-light: #95ccdd;
+  --color-brand-pale: #d0e7e6;
+}
+
 body {
-  @apply bg-slate-950 text-slate-100 antialiased;
+  @apply bg-brand-pale text-black antialiased;
 }
 
 #root {

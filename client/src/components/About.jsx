@@ -5,7 +5,7 @@ function About() {
   return (
     <SectionShell id="about" eyebrow="About" title="A developer who Build with intent.">
       <div className="grid gap-8 md:grid-cols-3">
-        <div className="md:col-span-2 space-y-4 text-sm text-slate-200">
+        <div className="md:col-span-2 space-y-4 text-sm text-black/80">
           <p>
             <b>I build scalable MERN applications with a strong focus on backend architecture, REST API design, and clean system structure.</b>
           </p>
@@ -14,16 +14,16 @@ function About() {
             with designers and engineers to ship high‑quality, maintainable products.
           </p>
         </div>
-        <div className="space-y-4 text-xs text-slate-300">
+        <div className="space-y-4 text-xs text-black/70">
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">Core strengths</h3>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-dark">Core strengths</h3>
             <ul className="mt-3 space-y-1">
               <li><b>Clean, maintainable MERN codebases</b></li>
               <li><b>API design & data modeling</b></li>
             </ul>
           </div>
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">How I work</h3>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-dark">How I work</h3>
             <p className="mt-3"><b>
               I prefer clear communication, small iterations and a strong focus on fundamentals: readable code, obvious
               layouts and smooth, understated motion.

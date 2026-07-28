@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 
-// Simple wrapper that gives each section the same padding and soft animation
 function SectionShell({ id, eyebrow, title, children }) {
   return (
     <section id={id} className="scroll-mt-24">
@@ -13,17 +12,17 @@ function SectionShell({ id, eyebrow, title, children }) {
       >
         <header className="mb-8">
           {eyebrow && (
-            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-slate-400">
+            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-brand">
               {eyebrow}
             </p>
           )}
           {title && (
-            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-slate-50">
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-black">
               {title}
             </h2>
           )}
         </header>
-        <div className="rounded-3xl border border-slate-800 bg-slate-900/70">
+        <div className="rounded-3xl border border-brand-light bg-white shadow-sm">
           <div className="p-6 sm:p-8 lg:p-9">{children}</div>
         </div>
       </motion.div>
@@ -31,5 +30,4 @@ function SectionShell({ id, eyebrow, title, children }) {
   )
 }
 
-export default SectionShell // Reused by sections like About, Skills, Projects and Contact
-
+export default SectionShell

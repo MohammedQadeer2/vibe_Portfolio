@@ -19,7 +19,7 @@ function createApp() {
   app.use(
     cors({
       // Fix: allow a comma-separated list of origins (Render + localhost), otherwise calls will fail in the browser
-      origin: clientOrigins.length > 0 ? clientOrigins : '*',
+      origin: 'https://myportfolio-qful.onrender.com/',
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     }),
   )

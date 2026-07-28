@@ -16,7 +16,7 @@ function AppRouter() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
-              className="bg-slate-950 text-slate-100 min-h-screen"
+              className="bg-brand-pale text-black min-h-screen"
             >
               <Home /> {/* Main public landing page with all portfolio sections */}
             </motion.main>
@@ -30,8 +30,9 @@ function AppRouter() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="bg-brand-pale text-black min-h-screen"
             >
-              <Admin /> {/* Simple admin area to add projects and skills */}
+              <Admin />
             </motion.main>
           }
         />
