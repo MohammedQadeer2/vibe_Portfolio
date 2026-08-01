@@ -16,15 +16,9 @@ function createApp() {
 
   const clientOrigins = (process.env.CLIENT_ORIGIN || '').split(',').map((o) => o.trim()).filter(Boolean)
 
-  app.use(
-    cors({
-      // Fix: allow a comma-separated list of origins (Render + localhost), otherwise calls will fail in the browser
-      origin: 'https://vibe-portfolio-4hu5.onrender.com',
-      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-    }),
-  )
-  app.use(express.json())
-  app.use(morgan('dev'))
+  app.use(cors());
+  app.use(express.json());
+  app.use(morgan('dev'));
 
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok' })
